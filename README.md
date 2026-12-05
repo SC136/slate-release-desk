@@ -10,7 +10,7 @@ database.
 
 - **Live:** https://slate-6n5y2t-preview.freebuff.site
 - **Repo:** https://github.com/SC136/slate-release-desk
-- **Demo:** `demo/slate-demo.webm` (a short pass over the deployed page: example brief, sheet, model panel)
+- **Demo:** [demo/slate-demo.webm](demo/slate-demo.webm) — a short pass over the deployed page: example brief, the sheet, the model panel
 
 ```
 brief ──▶ POST /api/generate ──▶ model (any OpenAI-compatible API)
