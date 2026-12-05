@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slate — release copy desk</title>
+    <meta
+      name="description"
+      content="One brief in: ten YouTube titles, a description with credits, hashtags and thumbnail text for a new song or short film."
+    />
+    <meta name="theme-color" content="#0b0a09" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0a09'/%3E%3Cpath d='M7 22h18M7 10h18' stroke='%23ff6a2b' stroke-width='3'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true"><i></i><i></i></span>
+        <span class="brand__name">Slate</span>
+        <span class="brand__tag">release copy desk</span>
+      </a>
+      <div class="topbar__right">
+        <button class="chip" id="modelBtn" type="button" aria-haspopup="dialog">
+          <span class="chip__dot" id="modelDot" data-state="idle"></span>
+          <span id="modelLabel">checking model…</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="desk">
+      <section class="brief" aria-labelledby="briefTitle">
+        <p class="label"><span>01</span> Brief</p>
+        <h1 id="briefTitle">What are we<br /><em>releasing</em>?</h1>
+
+        <form id="briefForm" novalidate>
+          <fieldset class="seg" aria-label="Release type">
+            <legend class="field__label">Type</legend>
+            <label><input type="radio" name="type" value="song" checked /><span>Song</span></label>
+            <label><input type="radio" name="type" value="album" /><span>Album</span></label>
+            <label><input type="radio" name="type" value="short film" /><span>Short film</span></label>
+            <label><input type="radio" name="type" value="music video" /><span>Music video</span></label>
+          </fieldset>
+
+          <label class="field">
+            <span class="field__label">The topic or title <span class="req">required</span></span>
+            <textarea
+              id="topic"
+              name="topic"
+              rows="3"
+              maxlength="280"
+              placeholder="Neon Tide — a three-minute synth-pop single about leaving a city at 4am"
+              required
+            ></textarea>
+          </label>
+
+          <div class="row2">
+            <label class="field">
+              <span class="field__label">Genre / format</span>
+              <input id="genre" name="genre" maxlength="60" placeholder="synth-pop, 16mm doc" />
+            </label>
+            <label class="field">
+              <span class="field__label">Tone</span>
+              <select id="tone" name="tone">
+                <option value="plainspoken">Plainspoken</option>
+                <option value="cinematic">Cinematic</option>
+                <option value="playful">Playful</option>
+                <option value="deadpan">Deadpan</option>
+                <option value="hyped">Hyped</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field__label">Audience <span class="hint">optional</span></span>
+            <input id="audience" name="audience" maxlength="80" placeholder="late-night playlist people" />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Details <span class="hint">credits, date, links — optional</span></span>
+            <textarea
+              id="details"
+              name="details"
+              rows="3"
+              maxlength="600"
+              placeholder="Out 12 December. Directed by Ada Mensah. Shot on 16mm in Lisbon."
+            ></textarea>
+          </label>
+
+          <div class="actions">
+            <button class="btn btn--primary" id="generate" type="submit">
+              <span>Write the release copy</span>
+              <kbd>⌘ ↵</kbd>
+            </button>
+            <button class="btn btn--ghost" id="example" type="button">Use an example</button>
+          </div>
+
+          <p class="note" id="formNote" role="status"></p>
+        </form>
+
+        <div class="history" id="historyWrap" hidden>
+          <p class="label"><span>02</span> Earlier today</p>
+          <ul class="history__list" id="history"></ul>
+          <button class="linkbtn" id="clearHistory" type="button">Clear history</button>
+        </div>
+      </section>
+
+      <section class="sheet" aria-labelledby="sheetTitle" aria-live="polite">
+        <div class="sheet__head">
+          <p class="label"><span>03</span> <span id="sheetTitle">Sheet</span></p>
+          <p class="sheet__meta" id="sheetMeta"></p>
+        </div>
+
+        <div class="empty" id="empty">
+          <p class="empty__kicker">One brief in, four deliverables out</p>
+          <ul class="empty__list">
+            <li><b>10</b> titles, each with the angle it plays</li>
+            <li><b>1</b> description — hook, making-of, credits, links</li>
+            <li><b>14–18</b> hashtags, mixed broad to niche</li>
+            <li><b>3</b> thumbnail lines that survive at phone size</li>
+          </ul>
+          <p class="empty__note">
+            Nothing is stored on the server. Drafts stay in this browser.
+          </p>
+        </div>
+
+        <div class="loading" id="loading" hidden>
+          <div class="loading__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="loading__line"><span class="spinner" aria-hidden="true"></span> <span id="loadingText">Reading the brief</span></p>
+          <p class="loading__hint" id="loadingHint">A model pass usually takes 8–20 seconds.</p>
+        </div>
+
+        <article class="result" id="result" hidden></article>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Slate — an internal desk for film &amp; music releases.</span>
+      <span id="footNote">Keys stay in this browser tab.</span>
+    </footer>
+
+    <dialog class="dialog" id="modelDialog" aria-labelledby="modelDialogTitle">
+      <form method="dialog" class="dialog__inner" id="modelForm">
+        <div class="dialog__head">
+          <h2 id="modelDialogTitle">Connect a model</h2>
+          <button class="iconbtn" value="cancel" aria-label="Close" type="submit">✕</button>
+        </div>
+        <p class="dialog__copy">
+          Any OpenAI-compatible endpoint. If the desk is deployed with a server key, you can leave the key
+          blank. Your key is kept in this tab's session storage and sent only to this desk's own API.
+        </p>
+
+        <label class="field">
+          <span class="field__label">Endpoint</span>
+          <input id="cfgBaseUrl" class="mono" placeholder="https://freebuff.com/api/v1/paid" />
+        </label>
+        <label class="field">
+          <span class="field__label">Model</span>
+          <input id="cfgModel" class="mono" placeholder="gpt-4o-mini" />
+        </label>
+        <label class="field">
+          <span class="field__label">API key <span class="hint" id="keyHint"></span></span>
+          <input id="cfgKey" class="mono" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…" />
+        </label>
+
+        <div class="dialog__actions">
+          <button class="btn btn--ghost" id="forgetKey" type="button">Forget key</button>
+          <button class="btn btn--primary" value="save" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

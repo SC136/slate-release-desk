@@ -1,0 +1,5 @@
+# Copy this to .dev.vars for local runs (wrangler reads it automatically).
+# Or leave everything empty and the desk runs in labelled draft mode.
+AI_API_KEY=""
+AI_BASE_URL="https://freebuff.com/api/v1/paid"
+AI_MODEL="gpt-4o-mini"

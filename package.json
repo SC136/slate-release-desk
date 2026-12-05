@@ -1,0 +1,16 @@
+{
+  "name": "slate-release-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Release-copy desk for a film and music studio: YouTube titles, description, hashtags and thumbnail text from one brief.",
+  "scripts": {
+    "dev": "wrangler dev --port 8787 --ip 127.0.0.1",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "check": "node --check src/worker.js && node --check src/brief.js && node --check public/app.js && node --test test/brief.test.js",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.42.0"
+  }
+}
