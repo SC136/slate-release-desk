@@ -69,9 +69,9 @@ test("normalizeResult cleans hashtags, dedupes titles and caps the list", () => 
 
 test("draft mode always returns a usable scaffold", () => {
   const draft = draftFromBrief(brief, 1);
-  assert.ok(draft.titles.length >= 7);
+  assert.equal(draft.titles.length, 10, "draft mode keeps the ten-title promise");
   assert.ok(draft.description.includes("Neon Tide"));
-  assert.ok(draft.hashtags.length >= 8);
+  assert.ok(draft.hashtags.length >= 12, "draft hashtags stay in the promised range");
   assert.ok(draft.hashtags.every((tag) => /^#[A-Za-z0-9]+$/.test(tag)));
   assert.equal(draft.thumbnailText.length, 3);
 

@@ -8,6 +8,10 @@ three thumbnail lines — each with its own copy button.
 It is one Cloudflare Worker and one hand-written page. No framework, no build step for the UI, no
 database.
 
+- **Live:** https://slate-6n5y2t-preview.freebuff.site
+- **Repo:** https://github.com/SC136/slate-release-desk
+- **Demo:** `demo/slate-demo.webm` (a short pass over the deployed page: example brief, sheet, model panel)
+
 ```
 brief ──▶ POST /api/generate ──▶ model (any OpenAI-compatible API)
                                         │
@@ -57,9 +61,14 @@ cp .dev.vars.example .dev.vars   # then fill AI_API_KEY
 ### Checks
 
 ```bash
-npm run check    # syntax of worker/brief/app + unit tests for parsing & draft mode
+npm run check    # syntax + 15 tests: parsing, validation, draft mode, and the model path
 npm run build    # wrangler dry-run bundle into dist/
 ```
+
+The model-path tests stub `fetch`, so they run with no API key: they assert the outgoing request
+(endpoint, bearer token, brief in the prompt) and the handling of a fenced reply, an upstream 500,
+prose instead of JSON, and a missing key. What they cannot do is judge copy quality — that needs a
+real key and a human.
 
 ### Deploy
 

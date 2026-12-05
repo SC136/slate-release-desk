@@ -227,8 +227,14 @@ export function draftFromBrief(brief, variation = 1) {
     `The ${kind} we almost scrapped`,
     genre ? `${genre} for the drive home` : `For the drive home: ${lead}`,
     `${lead} — the whole take`,
+    `Everything that went into ${lead}`,
+    `${lead} — first look`,
+    `A ${kind} called ${lead}`,
   ];
-  const angles = ["name-first", "process", "why", "form", "story", "mood", "story"];
+  const angles = [
+    "name-first", "process", "why", "form", "story",
+    "mood", "story", "process", "first-look", "name-first",
+  ];
   const offset = (variation - 1) % titleBank.length;
   const titles = titleBank.map((title, index) => ({
     title: titleBank[(index + offset) % titleBank.length],
@@ -252,29 +258,44 @@ export function draftFromBrief(brief, variation = 1) {
   const topicTags = core
     .toLowerCase()
     .split(/[^a-z0-9]+/)
-    .filter((word) => word.length > 3 && !STOP_WORDS.has(word))
-    .slice(0, 6)
+    .filter((word) => word.length > 2 && !STOP_WORDS.has(word))
+    .slice(0, 7)
     .map(hashtagFor);
 
   const genreTags = genre
     .toLowerCase()
     .split(/[^a-z0-9]+/)
-    .filter((word) => word.length > 3)
+    .filter((word) => word.length > 2)
     .slice(0, 3)
     .map(hashtagFor);
 
-  const formatTags =
-    brief.type === "short film"
-      ? ["#shortfilm", "#filmmaking", "#indiefilm"]
-      : brief.type === "music video"
-        ? ["#musicvideo", "#filmmaking", "#newmusicvideo"]
-        : ["#newmusic", "#independentartist", "#newrelease"];
+  const formatTags = {
+    song: ["#newmusic", "#independentartist", "#newrelease", "#songwriter", "#nowplaying"],
+    album: ["#newalbum", "#albumrelease", "#newmusic", "#independentartist", "#nowplaying"],
+    "short film": ["#shortfilm", "#indiefilm", "#filmmaking", "#shortfilmcommunity", "#filmmaker"],
+    "music video": ["#musicvideo", "#filmmaking", "#newmusicvideo", "#independentartist", "#nowplaying"],
+  }[kind] ?? ["#newmusic", "#independentartist", "#newrelease"];
 
-  const hashtags = [...new Set([...formatTags, ...topicTags, ...genreTags, "#studiolife", "#behindthescenes"])].slice(0, 18);
+  const hashtags = [
+    ...new Set([
+      ...formatTags,
+      ...topicTags,
+      ...genreTags,
+      "#studiolife",
+      "#behindthescenes",
+      "#independentfilm",
+      "#newrelease",
+    ]),
+  ].slice(0, 18);
 
   const thumbnailText = [
     short.split(" ").slice(0, 3).join(" ").toUpperCase(),
-    kind === "short film" ? "A SHORT FILM" : `${kind.toUpperCase()} OUT NOW`,
+    {
+      song: "OUT NOW",
+      album: "ALBUM OUT NOW",
+      "short film": "A SHORT FILM",
+      "music video": "NEW VIDEO",
+    }[kind] ?? `${kind.toUpperCase()} OUT NOW`,
     brief.tone === "playful" ? "MADE THIS MESS" : "WATCH IT LOUD",
   ];
 
